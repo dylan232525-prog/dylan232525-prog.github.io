@@ -54,6 +54,55 @@ window.SITE = {
     { quote: "Placeholder — a Turo host or brand contact.", who: "Client Name", what: "Turo host" },
   ],
 
+  // ---------------- 报价 Rates 页 ----------------
+  // 改价格只改这里。offer 到 until 日期后自动隐藏。
+  rates: {
+    intro: "Photo & video for tint, ceramic, wrap & detail shops and dealerships.",
+    offer: {
+      title: "December Founding Offer",
+      until: "2026-12-31",
+      lines: [
+        "Free test shoot before you sign: 1 vehicle for shops, 3 cars for dealerships.",
+        "First 3 shops on a monthly plan: first month <b>$350</b> (reg. $450). Ends Dec 31, 2026.",
+      ],
+    },
+    shops: {
+      title: "For Shops", sub: "Tint · Ceramic · Wrap · Detail",
+      plans: [
+        { name: "Single Shoot", price: "$149", unit: "vehicle", items: ["15 edited photos", "1 before/after Reel (up to 30s)", "48-hour delivery", "No commitment"] },
+        { name: "Monthly Starter", price: "$450", unit: "month", popular: true, items: ["4 vehicles per month", "4 Reels + 60 edited photos", "48-hour delivery", "3-month minimum"] },
+        { name: "Monthly Premium", price: "$700", unit: "month", items: ["8 vehicles per month", "8 Reels + 120 edited photos", "Google Business photo uploads", "Priority booking", "3-month minimum"] },
+      ],
+    },
+    dealers: {
+      title: "For Dealerships", sub: "Inventory & social",
+      rows: [
+        { name: "Inventory Standard", desc: "25–30 photos · consistent angle set · 24-hour delivery", price: "$30", unit: "car" },
+        { name: "Inventory Premium", desc: "40+ photos · 30–45s walkaround video", price: "$45", unit: "car" },
+        { name: "Volume Rate", desc: "20+ cars per month · weekly scheduled lot visit · Standard package", price: "$25", unit: "car" },
+        { name: "Hero Car Reel", desc: "Cinematic 30s Reel for a featured vehicle", price: "$120" },
+      ],
+    },
+    addons: [
+      { name: "Rush delivery", note: "Same or next day", price: "+$40" },
+      { name: "Extra Reel", price: "$75" },
+      { name: "Extra 10 photos", price: "$40" },
+    ],
+    terms: [
+      "Monthly plans: first month paid at signing, then billed on the 1st",
+      "Dealerships billed weekly",
+      "2 rounds of edits included",
+      "Licensed for your marketing; may appear in my portfolio",
+      "Vehicles should be washed before the shoot",
+      "One-time shoots: 50% deposit to book",
+      "Book at least 48 hours ahead",
+      "Rain? One free reschedule",
+      "Payment: Zelle or Venmo",
+      "No travel fee within 20 miles of Temple City",
+      "Rates valid through Jan 31, 2027",
+    ],
+  },
+
   // ---------------- 作品项目 ----------------
   // category: "automotive" 或 "sports"
   // cover: 封面图; photos: 项目里的照片

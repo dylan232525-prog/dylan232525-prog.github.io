@@ -28,7 +28,7 @@
     </a>`;
 
   // ---------- shell: nav + footer ----------
-  const links = [["index.html", "Home", "home"], ["work.html", "Work", "work"], ["about.html", "About", "about"]];
+  const links = [["index.html", "Home", "home"], ["work.html", "Work", "work"], ["rates.html", "Rates", "rates"], ["about.html", "About", "about"]];
   document.body.insertAdjacentHTML("afterbegin", `
     <header class="nav ${page === "home" ? "" : "solid"}" id="nav">
       <div class="wrap">
@@ -236,6 +236,47 @@
         ${ctaBand}`;   // Kind words 暂时不显示,有真实评价后加回 ${quotes()}
     },
 
+    rates() {
+      const R = S.rates;
+      document.title = `Rates — ${S.name}`;
+      const offerOn = R.offer && new Date() <= new Date(R.offer.until + "T23:59:59");
+      const unit = u => u ? `<span class="unit">/ ${u}</span>` : "";
+      const head = (n, t, sub) => `<div class="rate-head"><span class="num">${n}</span><h2>${t}</h2>${sub ? `<span class="sub">${sub}</span>` : ""}</div>`;
+      app.innerHTML = `
+        <div class="wrap page-top"><span class="eyebrow">Rates · ${S.location}</span><h1>Rates</h1>
+          <p>${R.intro}</p></div>
+        <section class="rates" style="padding-top:20px"><div class="wrap">
+          ${offerOn ? `<div class="offer reveal"><h3>${R.offer.title}</h3>${R.offer.lines.map(l => `<p>${l}</p>`).join("")}</div>` : ""}
+
+          ${head("01", R.shops.title, R.shops.sub)}
+          <div class="plans">${R.shops.plans.map(p => `
+            <div class="plan reveal${p.popular ? " pop" : ""}">
+              ${p.popular ? `<span class="badge">Popular</span>` : ""}
+              <h3>${p.name}</h3>
+              <div class="price">${p.price}${unit(p.unit)}</div>
+              <ul>${p.items.map(i => `<li>${i}</li>`).join("")}</ul>
+            </div>`).join("")}
+          </div>
+
+          ${head("02", R.dealers.title, R.dealers.sub)}
+          <div class="rate-rows">${R.dealers.rows.map(r => `
+            <div class="rate-row reveal"><div><h3>${r.name}</h3><p>${r.desc}</p></div><div class="price">${r.price}${unit(r.unit)}</div></div>`).join("")}
+          </div>
+
+          ${head("03", "Add-ons")}
+          <div class="addons">${R.addons.map(a => `
+            <div class="addon reveal"><div><b>${a.name}</b>${a.note ? `<small>${a.note}</small>` : ""}</div><span>${a.price}</span></div>`).join("")}
+          </div>
+
+          <div class="terms reveal"><h3>Terms</h3><ul>${R.terms.map(t => `<li>${t}</li>`).join("")}</ul></div>
+
+          <div class="rate-cta reveal">
+            <div><h3>Try a free test shoot first</h3><p>Private owner or something custom? Get in touch for a quote.</p></div>
+            <div class="actions"><a class="btn solid" href="contact.html">Book a Shoot →</a>${S.instagram ? `<a class="btn" href="https://instagram.com/${S.instagram}" target="_blank" rel="noopener">DM on Instagram</a>` : ""}</div>
+          </div>
+        </div></section>`;
+    },
+
     contact() {
       document.title = `Book a Shoot — ${S.name}`;
       app.innerHTML = `
@@ -252,6 +293,7 @@
                 <select name="type" required>
                   <option value="">Select…</option>
                   <option>Private car shoot</option>
+                  <option>Tint / wrap / detail shop</option>
                   <option>Dealership / brand</option>
                   <option>Rolling shots</option>
                   <option>Turo / rental listing</option>

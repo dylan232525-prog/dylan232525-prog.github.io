@@ -310,3 +310,50 @@ footer a:hover { color: var(--fg); }
   .cards.feature .card:first-child .media { aspect-ratio: 3/2; }
   .cards.feature .card:first-child h3 { font-size: 24px; }
 }
+
+/* ---------- rates page ---------- */
+.rates .offer { border: 1px solid var(--accent); background: #1a150c; border-radius: 10px; padding: 26px 30px; margin-bottom: 70px; }
+.rates .offer h3 { color: var(--accent); font-size: 20px; margin-bottom: 12px; }
+.rates .offer p { color: #e7e3da; font-size: 15px; }
+.rates .offer p + p { margin-top: 6px; }
+.rates .offer b { color: var(--fg); }
+.rate-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 0 0 26px; }
+.rate-head .num { font: 600 16px "Inter"; color: var(--accent); letter-spacing: .06em; }
+.rate-head h2 { font-size: clamp(28px, 3.4vw, 40px); }
+.rate-head .sub { color: var(--muted); font-size: 14px; }
+.rates .price { font: 700 clamp(32px, 3.2vw, 42px)/1 "Syne"; letter-spacing: -0.02em; white-space: nowrap; }
+.rates .price .unit { font: 400 14px "Inter"; color: var(--muted); letter-spacing: 0; margin-left: 6px; }
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 80px; }
+.plan { position: relative; background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; padding: 30px 28px 32px; }
+.plan.pop { border: 2px solid var(--accent); }
+.plan .badge { position: absolute; top: 22px; right: 22px; background: var(--accent); color: #111; font: 600 11px "Inter"; letter-spacing: .14em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; }
+.plan h3 { font-size: 20px; margin-bottom: 22px; }
+.plan .price { margin-bottom: 26px; }
+.plan ul { list-style: none; display: grid; gap: 10px; }
+.plan li { position: relative; padding-left: 18px; color: #d6d2c9; font-size: 15px; line-height: 1.5; }
+.plan li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.rate-rows { border-top: 1px solid var(--line); margin-bottom: 80px; }
+.rate-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 4px; border-bottom: 1px solid var(--line); }
+.rate-row h3 { font-size: 20px; margin-bottom: 6px; }
+.rate-row p { color: var(--muted); font-size: 15px; }
+.addons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 70px; }
+.addon { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; }
+.addon b { font-weight: 500; display: block; }
+.addon small { color: var(--muted); font-size: 13px; }
+.addon span { color: var(--accent); font: 700 20px "Syne"; white-space: nowrap; }
+.terms h3 { font-size: 20px; margin-bottom: 16px; }
+.terms ul { list-style: none; columns: 2; column-gap: 48px; }
+.terms li { color: var(--muted); font-size: 15px; padding: 5px 0; break-inside: avoid; }
+.rate-cta { display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; margin-top: 70px; padding-top: 40px; border-top: 1px solid var(--line); }
+.rate-cta h3 { font-size: clamp(24px, 2.6vw, 32px); margin-bottom: 8px; }
+.rate-cta p { color: var(--muted); }
+.rate-cta .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+@media (max-width: 900px) {
+  .plans, .addons { grid-template-columns: 1fr; }
+  .terms ul { columns: 1; }
+}
+@media (max-width: 700px) {
+  .rates .offer { padding: 22px 20px; margin-bottom: 56px; }
+  .rate-row { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .plans, .rate-rows { margin-bottom: 60px; }
+}
